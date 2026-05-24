@@ -1,0 +1,353 @@
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #0f172a; /* Dark, tech-focused background */
+    color: #f8fafc;
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+.highlight {
+    color: #38bdf8;
+}
+
+/* Navigation Bar */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 5%;
+    background-color: rgba(15, 23, 42, 0.95);
+    border-bottom: 1px solid #1e293b;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: bold;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+    align-items: center;
+}
+
+.nav-links a {
+    color: #cbd5e1;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover {
+    color: #38bdf8;
+}
+
+.nav-btn {
+    background-color: #38bdf8;
+    color: #0f172a !important;
+    padding: 8px 20px;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+/* Hero Section Layout */
+.hero-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 80px 5%;
+    min-height: 80vh;
+    gap: 50px;
+}
+
+.hero-text {
+    flex: 1;
+}
+
+.hero-text h1 {
+    font-size: 4rem;
+    line-height: 1.1;
+    margin-bottom: 20px;
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    color: #38bdf8;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: bold;
+}
+
+.description {
+    font-size: 1.2rem;
+    color: #94a3b8;
+    max-width: 500px;
+}
+
+/* Form Container Card */
+.form-container {
+    flex: 1;
+    background-color: #1e293b;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    border: 1px solid #334155;
+    max-width: 500px;
+}
+
+.input-group {
+    margin-bottom: 25px;
+    display: flex;
+    flex-direction: column;
+}
+
+label {
+    font-size: 1.1rem;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #e2e8f0;
+}
+
+input {
+    width: 100%;
+    font-size: 1.2rem;
+    padding: 15px;
+    border: 2px solid #475569;
+    border-radius: 10px;
+    background-color: #0f172a;
+    color: white;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+input:focus {
+    border-color: #38bdf8;
+}
+
+.predict-btn {
+    width: 100%;
+    font-size: 1.5rem;
+    font-weight: bold;
+    padding: 15px;
+    margin-top: 10px;
+    background-color: #38bdf8;
+    color: #0f172a;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.1s;
+}
+
+.predict-btn:hover {
+    background-color: #0ea5e9;
+}
+.predict-btn:active {
+    transform: scale(0.98);
+}
+
+/* Result Area */
+#ml-result-display {
+    margin-top: 30px;
+    padding: 20px;
+    border-radius: 10px;
+    background-color: #0f172a;
+    text-align: center;
+    border: 2px dashed #38bdf8;
+}
+
+#ml-result-display h2 {
+    font-size: 1.5rem;
+    color: #94a3b8;
+}
+
+#risk-score {
+    font-size: 4rem;
+    font-weight: bold;
+    color: #38bdf8;
+    margin: 10px 0;
+}
+
+.hidden {
+    display: none;
+}
+
+/* Features Section */
+.features-section {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    padding: 80px 5%;
+    background-color: #0b1121;
+}
+
+.feature-card {
+    background-color: #1e293b;
+    padding: 30px;
+    border-radius: 15px;
+    border: 1px solid #334155;
+    transition: transform 0.3s;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+}
+
+.feature-card h3 {
+    font-size: 1.5rem;
+    color: #e2e8f0;
+    margin-bottom: 15px;
+}
+
+.feature-card p {
+    color: #94a3b8;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 30px;
+    color: #64748b;
+    background-color: #0f172a;
+    border-top: 1px solid #1e293b;
+}
+
+/* Responsive Design for Mobile */
+@media (max-width: 860px) {
+    .hero-section {
+        flex-direction: column;
+        text-align: center;
+        padding-top: 40px;
+    }
+    
+    .hero-text h1 {
+        font-size: 3rem;
+    }
+
+    .description {
+        margin: 0 auto;
+    }
+
+    .nav-links {
+        display: none; /* Hides links on very small screens for now */
+    }
+}
+/* =========================================
+   LOGIN PAGE SPECIFIC STYLES
+   ========================================= */
+
+/* Adjusting the body so the login is perfectly centered vertically */
+.login-page {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 100vh;
+}
+
+/* Big Company Header */
+.company-header {
+    text-align: center;
+    margin-bottom: 50px;
+    margin-top: 20px;
+}
+
+.company-header h1 {
+    font-size: 4.5rem;
+    margin-bottom: 0;
+}
+
+.company-subtitle {
+    color: #94a3b8;
+    font-size: 1.2rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-weight: bold;
+}
+
+/* Side-by-Side Login Cards */
+.login-wrapper {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    padding: 0 5%;
+    flex-wrap: wrap; /* Allows them to stack on small screens */
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.login-card {
+    background-color: #1e293b;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    border: 1px solid #334155;
+    flex: 1;
+    min-width: 320px;
+    max-width: 450px;
+    text-align: center;
+    transition: transform 0.3s, border-color 0.3s;
+}
+
+.login-card:hover {
+    transform: translateY(-5px);
+}
+
+/* Specific highlight colors for Admin vs Employee */
+.admin-card:hover {
+    border-color: #38bdf8; /* Blue highlight */
+}
+
+.employee-card:hover {
+    border-color: #10b981; /* Green highlight */
+}
+
+.login-card h2 {
+    font-size: 2.2rem;
+    color: #f8fafc;
+    margin-bottom: 5px;
+}
+
+.card-subtitle {
+    color: #94a3b8;
+    margin-bottom: 30px;
+    font-size: 1rem;
+}
+
+/* Custom Input Alignment for Login */
+.login-input-group {
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    text-align: left; /* Aligns the labels nicely */
+}
+
+.login-input-group label {
+    font-size: 1rem;
+    margin-bottom: 8px;
+    color: #cbd5e1;
+}
+
+.login-input-group input {
+    font-size: 1.1rem;
+    padding: 12px;
+}
+
+/* Employee Button Color Override */
+.employee-btn {
+    background-color: #10b981; /* Nice enterprise green */
+}
+
+.employee-btn:hover {
+    background-color: #059669;
+}

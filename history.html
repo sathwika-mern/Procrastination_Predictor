@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction History</title>
+    <link rel="stylesheet" href="project_1.css"> 
+    
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        .history-container {
+            width: 90vw;
+            max-width: 1000px;
+            background-color: #1e293b;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 50px auto;
+        }
+        
+        .chart-container {
+            width: 100%;
+            margin: 40px 0;
+            padding: 20px;
+            background-color: #0f172a;
+            border-radius: 10px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            color: white;
+            font-size: 1.2rem;
+        }
+        th, td {
+            padding: 15px;
+            text-align: center;
+            border-bottom: 1px solid #475569;
+        }
+        th {
+            background-color: #0f172a;
+            color: #38bdf8;
+        }
+        .nav-link {
+            color: #38bdf8;
+            text-decoration: none;
+            font-size: 1.5rem;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+        .nav-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="history-container">
+        <a href="/" class="nav-link">← Back to Predictor</a>
+        
+        <h2>Your Past Predictions</h2>
+
+        <div class="chart-container">
+            <canvas id="riskChart"></canvas>
+        </div>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>Date & Time</th>
+                    <th>Work Completed (%)</th>
+                    <th>Attendance (%)</th>
+                    <th>Prev Time (Hrs)</th>
+                    <th>Risk Score</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for record in records %}
+                <tr>
+                    <td>{{ record.created_at }}</td>
+                    <td>{{ record.work_percent }}%</td>
+                    <td>{{ record.attendance_percent }}%</td>
+                    <td>{{ record.prev_time }}</td>
+                    <td style="font-weight: bold; color: 
+                        {% if record.risk_score >= 70 %} #ef4444 
+                        {% elif record.risk_score >= 40 %} #f59e0b 
+                        {% else %} #10b981 {% endif %};">
+                        {{ record.risk_score }}%
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+        // 1. We use Jinja to pull the dates and scores from Python into JavaScript arrays
+        // We use 'reverse' so the chart reads left-to-right (oldest to newest)
+        const labels = [
+            {% for record in records | reverse %}
+                "{{ record.created_at }}",
+            {% endfor %}
+        ];
+        
+        const dataPoints = [
+            {% for record in records | reverse %}
+                {{ record.risk_score }},
+            {% endfor %}
+        ];
+
+        // 2. Set up and draw the Chart
+        const ctx = document.getElementById('riskChart').getContext('2d');
+        const riskChart = new Chart(ctx, {
+            type: 'line', // You can change this to 'bar' if you prefer!
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: 'Procrastination Risk Score (%)',
+                    data: dataPoints,
+                    borderColor: '#38bdf8', // Neon blue line
+                    backgroundColor: 'rgba(56, 189, 248, 0.2)', // Light blue fill under the line
+                    borderWidth: 3,
+                    pointBackgroundColor: '#10b981', // Green dots
+                    pointRadius: 5,
+                    fill: true,
+                    tension: 0.3 // Adds a slight curve to the line
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 100, // Score is a percentage, so max is 100
+                        grid: { color: '#334155' }, // Dark grid lines
+                        ticks: { color: '#94a3b8' } 
+                    },
+                    x: {
+                        grid: { display: false },
+                        ticks: { color: '#94a3b8' }
+                    }
+                },
+                plugins: {
+                    legend: {
+                        labels: { color: '#f8fafc', font: { size: 14 } }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>

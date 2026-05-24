@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ML Procrastination Predictor</title>
+    <link rel="stylesheet" href="project_1.css"> 
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">Predictor<span class="highlight">.AI</span></div>
+        <ul class="nav-links">
+            <li><a href="#">Home</a></li>
+            <li><a href="#features">How it Works</a></li>
+            <li><a href="/history">History</a></li>
+            <li><a href="login.html">Login</a></li>
+        </ul>
+    </nav>
+
+    <main class="hero-section">
+        
+        <div class="hero-text">
+            <h1>Beat The Deadline <br>Before It Beats You.</h1>
+            <p class="subtitle">Powered by Machine Learning</p>
+            <p class="description">Input your current progress and let our algorithm calculate your risk of procrastinating. Stay on track and get things done.</p>
+        </div>
+
+        <div class="form-container">
+            <form id="ml-prediction-form">
+                <div class="input-group">
+                    <label for="work-percent">Work Completed (%)</label>
+                    <input type="number" id="work-percent" min="0" max="100" placeholder="e.g., 40" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="attendance-percent">Attendance (%)</label>
+                    <input type="number" id="attendance-percent" min="0" max="100" placeholder="e.g., 85" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="prev-time">Prev. Completion Time (Hrs)</label>
+                    <input type="number" id="prev-time" min="0" step="0.5" placeholder="e.g., 5.5" required>
+                </div>
+
+                <button type="submit" class="predict-btn">Run Prediction</button>
+            </form>
+
+            <div id="ml-result-display" class="hidden">
+                <h2>Prediction Result</h2>
+                <div id="risk-score">0%</div>
+                <p id="risk-status">Status</p>
+            </div>
+        </div>
+    </main>
+
+    <section id="features" class="features-section">
+        <div class="feature-card">
+            <h3>⚡ Real-Time Analysis</h3>
+            <p>Our model evaluates your inputs instantly to give you a highly accurate procrastination risk score.</p>
+        </div>
+        <div class="feature-card">
+            <h3>📊 Track History</h3>
+            <p>Keep a log of your past predictions to see how your work habits improve over the semester.</p>
+        </div>
+        <div class="feature-card">
+            <h3>🧠 Smart Suggestions</h3>
+            <p>Get AI-tailored tips on how to lower your risk score and finish your projects faster.</p>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Procrastination Predictor AI. All rights reserved.</p>
+    </footer>
+    <script src="project_1.js"></script> 
+</body>
+</html>
